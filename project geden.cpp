@@ -40,8 +40,8 @@ typedef struct ProjekNode {
 ProjekNode* createProjek(ProjekNode* root, char* id, char* nama);
 void addAnggota(ProjekNode* projek, char* id, char* nama);  
 void addTugasAnggota(ProjekNode* projek, char* anggotaId, char* tugasId, char* tugas, char* status);  
-void addTask(Queue* queue, char* id, char* tugas, char* status);
-// void dltTask(Queue* queue);
+void addTugas(Queue* queue, char* id, char* tugas, char* status);
+void dltTugas(Queue* queue);
 void showProjek(ProjekNode* root);
 void showAnggota(AnggotaNode* head);
 void showTugasAnggota(TugasAnggota* head);
@@ -226,9 +226,9 @@ void showProjek(ProjekNode* root) {
         printf("Tugas:\n");
         showTugas(&root->list);
         showProjek(root->kanan);
-    }else 
+    } else {
         printf("proyek belum ditambahkan.\n");
-        return;
+    }
 }
 
 int main(){
@@ -250,7 +250,7 @@ int main(){
         scanf("%d", &pilih);
         getchar();
         switch (pilih) {
-            case 1:
+            case 1: {
                 printf("Masukkan ID Proyek: ");
                 fgets(projekId, sizeof(projekId), stdin);
                 projekId[strcspn(projekId, "\n")] = 0;
@@ -274,7 +274,8 @@ int main(){
                     printf("Proyek dengan ID '%s' sudah ada.\n", projekId);
                     }
                 break;
-            case 2:
+            }
+            case 2: {
                 printf("Masukkan ID Proyek: ");
                 fgets(projekId, sizeof(projekId), stdin);
                 projekId[strcspn(projekId, "\n")] = 0;
@@ -304,7 +305,8 @@ int main(){
                     printf("Proyek tidak ada!\n");
                 }
                 break;
-            case 3:
+            }
+            case 3: {
                 printf("Masukkan ID Proyek: ");
                 fgets(projekId, sizeof(projekId), stdin);
                 projekId[strcspn(projekId, "\n")] = 0;
@@ -348,7 +350,8 @@ int main(){
                     printf("Proyek tidak ada!\n");
                 }
                 break;
-            case 4:
+            }
+            case 4: {
                 printf("Masukkan ID Proyek: ");
                 fgets(projekId, sizeof(projekId), stdin);
                 projekId[strcspn(projekId, "\n")] = 0;
@@ -393,7 +396,7 @@ int main(){
                     printf("Proyek dengan ID '%s' tidak ditemukan.\n", projekId);
                 }
                 break;
-
+            }
             case 5:
                 showProjek(root);
                 break;
