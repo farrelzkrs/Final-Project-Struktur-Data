@@ -197,7 +197,7 @@ void showTugas(Queue* queue) {
     else {
         TugasNode* data = queue ->depan;
         while (data != NULL) {
-            printf("  ID: %s, Tugas: %s\n Status: %s\n", data->id, data->tugas, data->status);
+            printf("  ID: %s, Tugas: %s, Status: %s\n", data->id, data->tugas, data->status);
             data = data->next;
         }
     }
@@ -226,9 +226,10 @@ void showProjek(ProjekNode* root) {
         printf("Tugas:\n");
         showTugas(&root->list);
         showProjek(root->kanan);
-    }else 
+    } else {
         printf("proyek belum ditambahkan.\n");
         return;
+    }
 }
 
 int main(){
